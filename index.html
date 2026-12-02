@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Yasser | إدارة المبيعات والمخزون</title>
+<style>
+:root{--bg:#0b1220;--panel:#111c2e;--panel2:#17243a;--line:#26364f;--text:#edf3fb;--muted:#9aabc2;--accent:#36c6a1;--blue:#60a5fa;--red:#fb7185;--amber:#fbbf24;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101c30 65%,#0b1220);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:10px 14px;background:var(--accent);color:#06251e;font-weight:700}button.secondary{background:#23344d;color:var(--text);border:1px solid var(--line)}button.danger{background:#512536;color:#ffdce3;border:1px solid #80384d}button.small{padding:7px 10px;font-size:12px}
+input,select,textarea{background:#0c1728;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}.field{min-width:0}.grid{display:grid;gap:14px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+header{position:sticky;top:0;z-index:5;background:#0b1423ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--accent),#3b82f6);display:grid;place-items:center;color:#06251e;font-weight:900;font-size:20px}.brand b{font-size:17px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:8px;height:8px;border-radius:50%;background:var(--amber)}.dot.on{background:var(--accent)}.dot.off{background:var(--red)}
+.layout{display:grid;grid-template-columns:225px minmax(0,1fr);max-width:1500px;margin:auto;min-height:calc(100vh - 68px)}
+aside{padding:20px 14px;border-left:1px solid var(--line)}nav{display:grid;gap:7px;position:sticky;top:86px}nav button{background:transparent;color:var(--muted);text-align:right;border:1px solid transparent;font-weight:500}nav button.active,nav button:hover{background:var(--panel2);color:var(--text);border-color:var(--line)}
+main{padding:25px;min-width:0}.pagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.pagehead h1{margin:0;font-size:24px}.sub{color:var(--muted);font-size:13px;margin-top:6px}
+.card{background:linear-gradient(145deg,#142138,#101a2c);border:1px solid var(--line);border-radius:var(--radius);padding:17px;min-width:0}.metric{font-size:27px;font-weight:800;margin-top:9px}.metric-label{color:var(--muted);font-size:12px}.metric-foot{font-size:11px;color:var(--muted);margin-top:7px}
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.toolbar input{max-width:330px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{border-collapse:collapse;width:100%;min-width:650px;background:#101a2b}th,td{padding:12px 13px;text-align:right;border-bottom:1px solid #24334a;font-size:13px;white-space:nowrap}th{color:#a9bad0;background:#17243a;font-weight:600}tr:last-child td{border-bottom:0}.muted{color:var(--muted)}.pill{display:inline-block;border-radius:30px;padding:4px 8px;font-size:11px;background:#183a38;color:#83ebd0}.pill.warn{background:#49391b;color:#ffda83}.pill.bad{background:#482431;color:#ff9aad}
+.actions{display:flex;gap:6px}.empty{text-align:center;color:var(--muted);padding:30px}.paneltitle{font-size:16px;margin:0 0 14px}.hidden{display:none!important}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.formgrid .wide{grid-column:1/-1}.modalback{position:fixed;inset:0;background:#020617bb;z-index:20;display:grid;place-items:center;padding:16px}.modal{width:min(720px,100%);max-height:90vh;overflow:auto;background:#111c2e;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 25px 80px #0008}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modalhead h2{font-size:18px;margin:0}.modalfoot{display:flex;gap:8px;justify-content:flex-start;margin-top:18px}
+.cartline{display:grid;grid-template-columns:1fr 90px 100px auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.totals{display:grid;gap:8px;margin-top:14px}.totalrow{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.totalrow.grand{font-size:19px;color:var(--text);font-weight:800;padding-top:10px;border-top:1px solid var(--line)}
+.toast{position:fixed;bottom:20px;left:20px;z-index:40;background:#1b3045;border:1px solid #36516e;border-radius:12px;padding:12px 16px;max-width:min(420px,90vw);box-shadow:0 12px 40px #0007}.toast.error{border-color:#9f4057}
+.login{max-width:420px;margin:10vh auto;padding:25px}.login h1{margin:0 0 8px}.login p{color:var(--muted);line-height:1.7;font-size:13px}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:20px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{border-left:0;border-bottom:1px solid var(--line);padding:9px 12px}nav{position:static;display:flex;overflow:auto}nav button{white-space:nowrap}.four{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:16px}}
+@media(max-width:560px){header{padding:10px 13px}.brand small{display:none}.status span:last-child{display:none}main{padding:13px}.pagehead h1{font-size:20px}.four,.three,.two,.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.cartline{grid-template-columns:1fr 70px 80px auto}.metric{font-size:23px}}
+</style>
+</head>
+<body>
+<div id="loginView" class="card login">
+  <div class="brand"><div class="logo">Y</div><div><b>Yasser Management</b><small>المبيعات والمخزون والفواتير</small></div></div>
+  <h1 style="margin-top:25px">تسجيل الدخول</h1>
+  <p>أدخل كلمة مرور السيرفر التي تم ضبطها في متغير HZ_PASSWORD. إذا لم يتم ضبط كلمة مرور، اترك الحقل فارغاً.</p>
+  <div class="field"><label>كلمة مرور النظام</label><input id="password" type="password" placeholder="كلمة المرور" autocomplete="current-password"></div>
+  <button style="width:100%;margin-top:13px" onclick="login()">دخول إلى النظام</button>
+  <p id="loginError" class="hidden" style="color:#ff9aad"></p>
+</div>
+<div id="app" class="hidden">
+<header>
+ <div class="brand"><div class="logo">Y</div><div><b>Yasser Management</b><small>نظام إدارة المبيعات والمخزون</small></div></div>
+ <div class="status"><i id="statusDot" class="dot"></i><span id="statusText">جارٍ الاتصال</span></div>
+</header>
+<div class="layout">
+<aside><nav>
+ <button class="active" data-page="dashboard" onclick="showPage('dashboard')">▦　لوحة التحكم</button>
+ <button data-page="products" onclick="showPage('products')">▣　المنتجات والمخزون</button>
+ <button data-page="sale" onclick="showPage('sale')">＋　فاتورة بيع جديدة</button>
+ <button data-page="invoices" onclick="showPage('invoices')">▤　الفواتير</button>
+ <button data-page="exports" onclick="showPage('exports')">⇩　التقارير والتصدير</button>
+ <button data-page="settings" onclick="showPage('settings')">⚙　إعدادات المتجر</button>
+</nav></aside>
+<main>
+<section id="page-dashboard">
+ <div class="pagehead"><div><h1>لوحة التحكم</h1><div class="sub">ملخص مباشر لحالة المتجر</div></div><button class="secondary" onclick="refresh()">↻ تحديث البيانات</button></div>
+ <div class="grid four" id="metrics"></div>
+ <div class="grid two" style="margin-top:16px">
+  <div class="card"><h3 class="paneltitle">آخر الفواتير</h3><div id="recentInvoices"></div></div>
+  <div class="card"><h3 class="paneltitle">تنبيهات المخزون</h3><div id="lowStock"></div></div>
+ </div>
+</section>
+<section id="page-products" class="hidden">
+ <div class="pagehead"><div><h1>المنتجات والمخزون</h1><div class="sub">إضافة وتعديل الأصناف ومتابعة الكميات</div></div><button onclick="openProduct()">＋ إضافة منتج</button></div>
+ <div class="toolbar"><input id="productSearch" placeholder="ابحث بالاسم أو SKU أو الباركود..." oninput="renderProducts()"><select id="stockFilter" style="max-width:170px" onchange="renderProducts()"><option value="">كل الأرصدة</option><option value="low">مخزون منخفض (≤ 5)</option><option value="zero">نفد المخزون</option></select></div>
+ <div class="tablewrap"><table><thead><tr><th>المنتج</th><th>الخيار</th><th>SKU</th><th>الباركود</th><th>الكمية</th><th>سعر البيع</th><th>التكلفة</th><th>إجراءات</th></tr></thead><tbody id="productsBody"></tbody></table></div>
+</section>
+<section id="page-sale" class="hidden">
+ <div class="pagehead"><div><h1>فاتورة بيع جديدة</h1><div class="sub">إصدار الفاتورة يخصم الكمية من المخزون تلقائياً</div></div></div>
+ <div class="grid two">
+  <div class="card">
+   <h3 class="paneltitle">بيانات العميل</h3>
+   <div class="formgrid">
+    <div class="field"><label>اسم العميل</label><input id="custName" placeholder="اسم العميل"></div>
+    <div class="field"><label>رقم الهاتف</label><input id="custPhone" placeholder="01xxxxxxxxx"></div>
+    <div class="field"><label>طريقة الدفع</label><select id="payMethod"><option value="cash">نقدي</option><option value="card">بطاقة</option><option value="wallet">محفظة إلكترونية</option><option value="transfer">تحويل بنكي</option></select></div>
+    <div class="field"><label>ملاحظات</label><input id="saleNote" placeholder="ملاحظات الفاتورة"></div>
+   </div>
+   <h3 class="paneltitle" style="margin-top:22px">إضافة صنف</h3>
+   <div class="field"><label>اختر المنتج / المقاس</label><select id="saleProduct"></select></div>
+   <div class="grid two" style="margin-top:10px"><div class="field"><label>الكمية</label><input id="saleQty" type="number" min="1" value="1"></div><div class="field" style="display:flex;align-items:end"><button style="width:100%" onclick="addCart()">إضافة للفاتورة</button></div></div>
+  </div>
+  <div class="card">
+   <h3 class="paneltitle">محتويات الفاتورة</h3><div id="cartLines" class="muted">لم تتم إضافة أصناف بعد</div>
+   <div class="formgrid" style="margin-top:14px"><div class="field"><label>الخصم</label><input id="saleDiscount" type="number" min="0" value="0" oninput="renderCart()"></div><div class="field"><label>الشحن</label><input id="saleShipping" type="number" min="0" value="0" oninput="renderCart()"></div></div>
+   <div class="totals"><div class="totalrow"><span>الإجمالي قبل الخصم</span><b id="cartSub">0.00</b></div><div class="totalrow"><span>الخصم والشحن</span><b id="cartAdjust">0.00</b></div><div class="totalrow grand"><span>الإجمالي النهائي</span><b id="cartTotal">0.00 ج.م</b></div></div>
+   <button style="width:100%;margin-top:17px" onclick="submitInvoice()">حفظ وإصدار الفاتورة</button>
+  </div>
+ </div>
+</section>
+<section id="page-invoices" class="hidden">
+ <div class="pagehead"><div><h1>سجل الفواتير</h1><div class="sub">عرض الفواتير والبحث والإلغاء</div></div><button class="secondary" onclick="refresh()">↻ تحديث</button></div>
+ <div class="toolbar"><input id="invoiceSearch" placeholder="ابحث برقم الفاتورة أو العميل..." oninput="renderInvoices()"></div>
+ <div class="tablewrap"><table><thead><tr><th>رقم الفاتورة</th><th>التاريخ</th><th>العميل</th><th>عدد الأصناف</th><th>الإجمالي</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="invoicesBody"></tbody></table></div>
+</section>
+<section id="page-exports" class="hidden">
+ <div class="pagehead"><div><h1>التقارير والتصدير</h1><div class="sub">تنزيل البيانات بصيغة CSV المتوافقة مع Excel</div></div></div>
+ <div class="grid three">
+  <div class="card"><h3 class="paneltitle">المنتجات</h3><p class="muted">بيانات المنتجات والأصناف والأسعار.</p><button onclick="downloadCsv('products')">تنزيل المنتجات</button></div>
+  <div class="card"><h3 class="paneltitle">الفواتير</h3><p class="muted">سجل المبيعات والعملاء والإجماليات.</p><button onclick="downloadCsv('invoices')">تنزيل الفواتير</button></div>
+  <div class="card"><h3 class="paneltitle">حركة المخزون</h3><p class="muted">كل حركات الإضافة والبيع والإلغاء.</p><button onclick="downloadCsv('stock_movements')">تنزيل حركة المخزون</button></div>
+  <div class="card"><h3 class="paneltitle">تفاصيل الفواتير</h3><p class="muted">الأصناف والكميات والأسعار داخل كل فاتورة.</p><button onclick="downloadCsv('invoice_items')">تنزيل التفاصيل</button></div>
+  <div class="card"><h3 class="paneltitle">كل البيانات JSON</h3><p class="muted">نسخة تصدير كاملة للاحتفاظ بها.</p><button onclick="downloadAll()">تنزيل JSON كامل</button></div>
+ </div>
+</section>
+<section id="page-settings" class="hidden">
+ <div class="pagehead"><div><h1>إعدادات المتجر</h1><div class="sub">بيانات المتجر التي تظهر في النظام</div></div></div>
+ <div class="card" style="max-width:650px"><div class="formgrid">
+  <div class="field"><label>اسم المتجر</label><input id="shopName"></div>
+  <div class="field"><label>رقم الهاتف</label><input id="shopPhone"></div>
+  <div class="field wide"><label>العنوان</label><input id="shopAddr"></div>
+  <div class="field wide"><label>ملاحظة أسفل الفاتورة</label><textarea id="shopNote" rows="3"></textarea></div>
+ </div><button style="margin-top:15px" onclick="saveShop()">حفظ الإعدادات</button></div>
+</section>
+<footer>Yasser Management System · البيانات محفوظة على السيرفر وليست داخل المتصفح</footer>
+</main></div></div>
+<div id="modalRoot"></div><div id="toastRoot"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let AUTH=sessionStorage.getItem('yasser_auth')||'', STATE={products:[],invoices:[],shop:{}}, CART=[];
+const money=n=>(Number(n)||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ج.م';
+const date=n=>n?new Date(n).toLocaleString('ar-EG'):'—';
+function toast(msg,error=false){const el=document.createElement('div');el.className='toast'+(error?' error':'');el.textContent=msg;$('toastRoot').append(el);setTimeout(()=>el.remove(),3500)}
+async function api(path,opts={}){const headers=Object.assign({'content-type':'application/json','x-auth':AUTH},opts.headers||{});const r=await fetch(path,Object.assign({},opts,{headers}));let data;try{data=await r.json()}catch{data={error:'استجابة غير مفهومة من السيرفر'}}if(!r.ok)throw new Error(data.error||('HTTP '+r.status));return data}
+async function login(){AUTH=$('password').value;try{await api('/api/state');sessionStorage.setItem('yasser_auth',AUTH);$('loginView').classList.add('hidden');$('app').classList.remove('hidden');await refresh()}catch(e){$('loginError').textContent=e.message;$('loginError').classList.remove('hidden')}}
+async function refresh(){try{STATE=await api('/api/state');$('statusDot').className='dot on';$('statusText').textContent='متصل بالسيرفر';renderAll()}catch(e){$('statusDot').className='dot off';$('statusText').textContent='تعذر الاتصال';toast(e.message,true);if(e.message.includes('كلمة المرور')){sessionStorage.removeItem('yasser_auth');$('app').classList.add('hidden');$('loginView').classList.remove('hidden')}}}
+function showPage(name){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$('page-'+name).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='sale')fillSaleProducts()}
+function renderAll(){renderDashboard();renderProducts();renderInvoices();fillSaleProducts();$('shopName').value=STATE.shop.name||'';$('shopPhone').value=STATE.shop.phone||'';$('shopAddr').value=STATE.shop.addr||'';$('shopNote').value=STATE.shop.note||''}
+function variants(){return STATE.products.flatMap(p=>(p.variants||[]).map((v,i)=>({p,v,i})))}
+function renderDashboard(){const vs=variants(),qty=vs.reduce((s,x)=>s+(+x.v.qty||0),0),low=vs.filter(x=>(+x.v.qty||0)<=5),sales=STATE.invoices.filter(i=>i.status!=='cancelled').reduce((s,i)=>s+(+i.total||0),0),today=new Date().toDateString(),todaySales=STATE.invoices.filter(i=>i.status!=='cancelled'&&new Date(i.at).toDateString()===today).reduce((s,i)=>s+(+i.total||0),0);
+$('metrics').innerHTML=[['عدد المنتجات',STATE.products.length,'منتج مسجل'],['إجمالي الوحدات',qty,'وحدة بالمخزون'],['إجمالي المبيعات',money(sales),'من الفواتير غير الملغاة'],['مبيعات اليوم',money(todaySales),'إجمالي فواتير اليوم']].map(x=>`<div class="card"><div class="metric-label">${x[0]}</div><div class="metric">${x[1]}</div><div class="metric-foot">${x[2]}</div></div>`).join('');
+const recent=STATE.invoices.slice(0,5);$('recentInvoices').innerHTML=recent.length?`<div class="tablewrap"><table><thead><tr><th>الفاتورة</th><th>العميل</th><th>الإجمالي</th></tr></thead><tbody>${recent.map(i=>`<tr><td>${esc(i.id)}</td><td>${esc(i.customer?.name||'—')}</td><td>${money(i.total)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">لا توجد فواتير حتى الآن</div>';
+$('lowStock').innerHTML=low.length?low.slice(0,8).map(x=>`<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)"><span>${esc(x.p.title)} <small class="muted">${esc(x.v.o1||'')}</small></span><b class="${x.v.qty===0?'':'muted'}">${x.v.qty} متبقي</b></div>`).join(''):'<div class="empty">لا توجد أصناف منخفضة المخزون</div>'}
+function renderProducts(){const q=($('productSearch')?.value||'').toLowerCase(),f=$('stockFilter')?.value||'';let rows=variants().filter(x=>[x.p.title,x.v.sku,x.v.barcode,x.p.handle].join(' ').toLowerCase().includes(q));if(f==='low')rows=rows.filter(x=>+x.v.qty<=5);if(f==='zero')rows=rows.filter(x=>+x.v.qty===0);
+$('productsBody').innerHTML=rows.length?rows.map(x=>`<tr><td><b>${esc(x.p.title)}</b><div class="muted">${esc(x.p.category||'')}</div></td><td>${esc(x.v.o1||'—')}</td><td>${esc(x.v.sku||'—')}</td><td>${esc(x.v.barcode||'—')}</td><td><span class="pill ${x.v.qty<=0?'bad':x.v.qty<=5?'warn':''}">${x.v.qty}</span></td><td>${money(x.v.price)}</td><td>${money(x.v.cost)}</td><td><div class="actions"><button class="secondary small" onclick="openProduct('${encodeURIComponent(x.p.handle)}')">تعديل</button><button class="secondary small" onclick="quickStock('${encodeURIComponent(x.p.handle)}',${x.i})">تعديل الرصيد</button></div></td></tr>`).join(''):'<tr><td colspan="8" class="empty">لا توجد نتائج</td></tr>'}
+function fillSaleProducts(){const opts=variants().map(x=>`<option value="${esc(x.p.handle)}|${x.i}">${esc(x.p.title)} ${esc(x.v.o1||'')} — متاح ${x.v.qty} — ${money(x.v.price)}</option>`).join('');$('saleProduct').innerHTML=opts||'<option value="">لا توجد منتجات</option>'}
+function addCart(){const val=$('saleProduct').value;if(!val)return toast('لا توجد منتجات للاختيار',true);const [handle,idx]=val.split('|'),p=STATE.products.find(x=>x.handle===handle),v=p?.variants?.[+idx],qty=Math.max(1,Math.trunc(+$('saleQty').value||1));if(!p||!v)return;if(qty>v.qty)return toast('الكمية المطلوبة أكبر من المتاح',true);const old=CART.find(x=>x.handle===handle&&x.vi===+idx);if(old){if(old.qty+qty>v.qty)return toast('إجمالي الكمية أكبر من المخزون المتاح',true);old.qty+=qty}else CART.push({handle,vi:+idx,title:p.title,o1:v.o1,qty,price:v.price,sku:v.sku,barcode:v.barcode});renderCart()}
+function renderCart(){const el=$('cartLines');if(!CART.length)el.innerHTML='<div class="empty">لم تتم إضافة أصناف بعد</div>';else el.innerHTML=CART.map((x,i)=>`<div class="cartline"><div><b>${esc(x.title)}</b><small class="muted"> ${esc(x.o1||'')}</small><div class="muted">${money(x.price)} للوحدة</div></div><input aria-label="الكمية" type="number" min="1" max="${available(x)}" value="${x.qty}" onchange="changeCart(${i},this.value)"><b>${money(x.qty*x.price)}</b><button class="danger small" onclick="removeCart(${i})">×</button></div>`).join('');
+const sub=CART.reduce((s,x)=>s+x.qty*x.price,0),discount=Math.min(Math.max(0,+$('saleDiscount').value||0),sub),shipping=Math.max(0,+$('saleShipping').value||0);$('cartSub').textContent=money(sub);$('cartAdjust').textContent=money(discount-shipping);$('cartTotal').textContent=money(sub-discount+shipping)}
+function available(x){return STATE.products.find(p=>p.handle===x.handle)?.variants?.[x.vi]?.qty||0}
+function changeCart(i,n){const q=Math.max(1,Math.trunc(+n||1));if(q>available(CART[i])){toast('الكمية غير متاحة',true);renderCart();return}CART[i].qty=q;renderCart()}
+function removeCart(i){CART.splice(i,1);renderCart()}
+async function submitInvoice(){if(!CART.length)return toast('أضف صنفاً واحداً على الأقل',true);const body={customer:{name:$('custName').value,phone:$('custPhone').value},method:$('payMethod').value,note:$('saleNote').value,discount:+$('saleDiscount').value||0,shipping:+$('saleShipping').value||0,received:0,items:CART.map(x=>({handle:x.handle,vi:x.vi,qty:x.qty,price:x.price,sku:x.sku,barcode:x.barcode,o1:x.o1}))};try{const r=await api('/api/invoices',{method:'POST',body:JSON.stringify(body)});toast('تم إصدار الفاتورة '+r.invoice.id);CART=[];$('custName').value='';$('custPhone').value='';$('saleNote').value='';$('saleDiscount').value='0';$('saleShipping').value='0';renderCart();await refresh();showPage('invoices')}catch(e){toast(e.message,true);await refresh()}}
+function renderInvoices(){const q=($('invoiceSearch')?.value||'').toLowerCase(),list=STATE.invoices.filter(i=>(i.id+' '+(i.customer?.name||'')+' '+(i.customer?.phone||'')).toLowerCase().includes(q));$('invoicesBody').innerHTML=list.length?list.map(i=>`<tr><td><b>${esc(i.id)}</b></td><td>${date(i.at)}</td><td>${esc(i.customer?.name||'—')}</td><td>${i.items?.length||0}</td><td>${money(i.total)}</td><td><span class="pill ${i.status==='cancelled'?'bad':''}">${i.status==='cancelled'?'ملغاة':'مدفوعة'}</span></td><td><div class="actions"><button class="secondary small" onclick="viewInvoice('${esc(i.id)}')">عرض</button>${i.status!=='cancelled'?`<button class="danger small" onclick="cancelInvoice('${esc(i.id)}')">إلغاء</button>`:''}</div></td></tr>`).join(''):'<tr><td colspan="7" class="empty">لا توجد فواتير</td></tr>'}
+function viewInvoice(id){const i=STATE.invoices.find(x=>x.id===id);if(!i)return;showModal(`<h2>فاتورة ${esc(i.id)}</h2><p class="muted">${date(i.at)} · ${esc(i.customer?.name||'بدون اسم')}</p><div class="tablewrap"><table><thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>${i.items.map(x=>`<tr><td>${esc(x.title)} ${esc(x.o1||'')}</td><td>${x.qty}</td><td>${money(x.price)}</td><td>${money(x.qty*x.price)}</td></tr>`).join('')}</tbody></table></div><div class="totals"><div class="totalrow"><span>الإجمالي</span><b>${money(i.total)}</b></div><div class="totalrow"><span>طريقة الدفع</span><b>${esc(i.method||'')}</b></div></div><div class="modalfoot"><button onclick="window.print()">طباعة</button><button class="secondary" onclick="closeModal()">إغلاق</button></div>`)}
+async function cancelInvoice(id){if(!confirm('هل تريد إلغاء الفاتورة وإرجاع الكميات إلى المخزون؟'))return;try{await api('/api/invoices/'+encodeURIComponent(id)+'/cancel',{method:'POST'});toast('تم إلغاء الفاتورة وإرجاع المخزون');await refresh()}catch(e){toast(e.message,true)}}
+function openProduct(handleEnc=''){const p=handleEnc?STATE.products.find(x=>x.handle===decodeURIComponent(handleEnc)):null;const v=p?.variants?.[0]||{};showModal(`<h2>${p?'تعديل المنتج':'إضافة منتج جديد'}</h2><form id="productForm" class="formgrid">
+<div class="field"><label>اسم المنتج *</label><input name="title" required value="${attr(p?.title||'')}"></div>
+<div class="field"><label>المعرّف (Handle) *</label><input name="handle" required value="${attr(p?.handle||'')}" ${p?'readonly':''}></div>
+<div class="field"><label>التصنيف</label><input name="category" value="${attr(p?.category||'')}"></div>
+<div class="field"><label>الخيار / المقاس</label><input name="o1" value="${attr(v.o1||'افتراضي')}"></div>
+<div class="field"><label>SKU</label><input name="sku" value="${attr(v.sku||'')}"></div>
+<div class="field"><label>الباركود</label><input name="barcode" value="${attr(v.barcode||'')}"></div>
+<div class="field"><label>الكمية</label><input name="qty" type="number" min="0" value="${v.qty??0}"></div>
+<div class="field"><label>سعر البيع</label><input name="price" type="number" min="0" step=".01" value="${v.price??0}"></div>
+<div class="field"><label>التكلفة</label><input name="cost" type="number" min="0" step=".01" value="${v.cost??0}"></div>
+<div class="field"><label>حالة المنتج</label><select name="status"><option value="active" ${p?.status==='active'?'selected':''}>نشط</option><option value="draft" ${!p||p.status!=='active'?'selected':''}>مسودة</option></select></div>
+<div class="field wide"><label>الوصف</label><textarea name="body" rows="2">${esc(p?.body||'')}</textarea></div>
+</form><div class="modalfoot"><button onclick="saveProduct('${attr(p?.handle||'')}')">حفظ المنتج</button><button class="secondary" onclick="closeModal()">إلغاء</button>${p?`<button class="danger" onclick="deleteProduct('${attr(p.handle)}')">حذف</button>`:''}</div>`)}
+async function saveProduct(oldHandle){const f=$('productForm');if(!f.reportValidity())return;const d=Object.fromEntries(new FormData(f).entries()),qty=Math.max(0,Math.trunc(+d.qty||0)),existing=STATE.products.find(p=>p.handle===oldHandle);const body={handle:d.handle.trim(),title:d.title.trim(),category:d.category,type:'',vendor:'',tags:'',status:d.status,published:d.status==='active',body:d.body,opt1:'',o1link:'',metas:{},images:[],ord:existing?.ord||0,variants:existing&&existing.variants?.length?existing.variants.map((v,i)=>i===0?{...v,o1:d.o1,sku:d.sku,barcode:d.barcode,qty,price:+d.price||0,cost:+d.cost||0}:v):[{o1:d.o1,sku:d.sku,barcode:d.barcode,qty,price:+d.price||0,cost:+d.cost||0,compare:0,grams:0,tracker:'shopify',policy:'deny',fulfil:'manual',ship:true,tax:true,wunit:'kg'}]};try{await api('/api/products/'+encodeURIComponent(body.handle),{method:'PUT',body:JSON.stringify(body)});closeModal();toast('تم حفظ المنتج');await refresh()}catch(e){toast(e.message,true)}}
+async function deleteProduct(handle){if(!confirm('حذف المنتج؟'))return;try{await api('/api/products/'+encodeURIComponent(handle),{method:'DELETE'});closeModal();toast('تم حذف المنتج');await refresh()}catch(e){toast(e.message,true)}}
+function quickStock(handleEnc,idx){const h=decodeURIComponent(handleEnc),p=STATE.products.find(x=>x.handle===h),v=p?.variants?.[idx];if(!p||!v)return;showModal(`<h2>تعديل رصيد المخزون</h2><p>${esc(p.title)} · ${esc(v.o1||'')}</p><div class="field"><label>الكمية الجديدة</label><input id="newQty" type="number" min="0" value="${v.qty}"></div><div class="modalfoot"><button onclick="saveQuickStock('${attr(h)}',${idx})">حفظ الرصيد</button><button class="secondary" onclick="closeModal()">إلغاء</button></div>`)}
+async function saveQuickStock(handle,idx){const p=STATE.products.find(x=>x.handle===handle),qty=Math.max(0,Math.trunc(+$('newQty').value||0));const body={...p,variants:p.variants.map((v,i)=>i===idx?{...v,qty}:v)};try{await api('/api/products/'+encodeURIComponent(handle),{method:'PUT',body:JSON.stringify(body)});closeModal();toast('تم تحديث المخزون');await refresh()}catch(e){toast(e.message,true)}}
+async function saveShop(){try{await api('/api/shop',{method:'PUT',body:JSON.stringify({name:$('shopName').value,phone:$('shopPhone').value,addr:$('shopAddr').value,note:$('shopNote').value})});toast('تم حفظ الإعدادات');await refresh()}catch(e){toast(e.message,true)}}
+async function downloadCsv(table){try{const r=await fetch('/api/export/'+table+'.csv',{headers:{'x-auth':AUTH}});if(!r.ok)throw new Error('تعذر تنزيل التقرير');const blob=await r.blob();downloadBlob(blob,table+'.csv')}catch(e){toast(e.message,true)}}
+async function downloadAll(){try{const r=await fetch('/api/export/all.json',{headers:{'x-auth':AUTH}});if(!r.ok)throw new Error('تعذر تنزيل البيانات');downloadBlob(await r.blob(),'yasser-backup.json')}catch(e){toast(e.message,true)}}
+function downloadBlob(blob,name){const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function showModal(content){$('modalRoot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal">${content}</div></div>`}
+function closeModal(){$('modalRoot').innerHTML=''}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function attr(s){return esc(s).replace(/`/g,'&#96;')}
+if(AUTH){$('password').value=AUTH;login()}
+</script>
+</body>
+</html>
